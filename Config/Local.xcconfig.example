@@ -1,0 +1,16 @@
+// 个人签名配置模板。用法：
+//   cp Config/Local.xcconfig.example Config/Local.xcconfig
+// 然后改下面几行。Local.xcconfig 已被 .gitignore 忽略，不会进 git（里面是你自己的团队 ID 和包名）。
+// 不建这个文件也能编译，只是签不了名、装不到真机上。
+
+// 团队 ID（10 位字母数字）。免费 Apple ID 的 Personal Team 也有。找法见 README「第 2 步」。
+DEVELOPMENT_TEAM = XXXXXXXXXX
+
+// 包名（Bundle ID）。免费账号要求全球唯一：把 yourname 换成你自己的英文名或随便一串字母，别和别人撞。
+APP_BUNDLE_ID = com.yourname.aguclock.app
+
+// 冒烟测试 App 的包名（只有你要编译 SmokeTest/ 时才用得到）
+SMOKETEST_BUNDLE_ID = com.yourname.aguclock.smoketest
+
+// 可选：手机桌面上显示的 App 名字，默认「阿古闹钟」
+// APP_DISPLAY_NAME = 阿古闹钟

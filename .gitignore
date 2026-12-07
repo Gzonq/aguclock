@@ -1,0 +1,28 @@
+.DS_Store
+xcuserdata/
+DerivedData/
+build/
+.build/
+.swiftpm/
+
+# XcodeGen 生成物：由 project.yml 生成，且会带入个人签名信息
+*.xcodeproj/
+
+# ===== 个人/敏感资料，永不入库 =====
+# 个人签名配置（团队 ID、包名），模板见 Config/Local.xcconfig.example
+Config/Local.xcconfig
+# 任何人声样本与个人音频
+*.wav
+*.caf
+*.m4a
+*.mp3
+# 密钥与本地配置
+.env
+.env.*
+*.key
+Secrets*.plist
+App/ModelAssets/*
+!App/ModelAssets/.gitkeep
+
+# SwiftPM 本地缓存（xcodebuild -clonedSourcePackagesDirPath）
+App/.spm-cache/

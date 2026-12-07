@@ -1,0 +1,6 @@
+// 公开的基础配置。个人签名信息放在同目录 Local.xcconfig（不入库），没有也能编译（只是不能签名上真机）。
+DEVELOPMENT_TEAM =
+SMOKETEST_BUNDLE_ID = com.example.aguclock.smoketest
+APP_BUNDLE_ID = com.example.aguclock.app
+APP_DISPLAY_NAME = 阿古闹钟
+#include? "Local.xcconfig"

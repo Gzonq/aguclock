@@ -1,0 +1,33 @@
+name: SmokeTest
+options:
+  bundleIdPrefix: com.example.aguclock
+  deploymentTarget:
+    iOS: "26.1"
+  developmentLanguage: zh-Hans
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+targets:
+  SmokeTest:
+    type: application
+    platform: iOS
+    configFiles:
+      Debug: ../Config/Base.xcconfig
+      Release: ../Config/Base.xcconfig
+    sources:
+      - SmokeTest
+    settings:
+      base:
+        # 个人包名在 Config/Local.xcconfig 里设置（见 Local.xcconfig.example）
+        PRODUCT_BUNDLE_IDENTIFIER: $(SMOKETEST_BUNDLE_ID)
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+    info:
+      path: SmokeTest/Info.plist
+      properties:
+        CFBundleDisplayName: 阿古闹钟
+        CFBundleDevelopmentRegion: zh-Hans
+        NSAlarmKitUsageDescription: 到点用你选的声音把要做的事说出来
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]

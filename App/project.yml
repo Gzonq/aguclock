@@ -1,0 +1,69 @@
+name: AguClock
+options:
+  deploymentTarget:
+    iOS: "26.1"
+  developmentLanguage: zh-Hans
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+packages:
+  AguCore:
+    path: Packages/AguCore
+  # 端侧 TTS（ZipVoice：四个预设声音和「我的声音」）。钉死到 v2.0.3 的提交（tag 可被移动，提交不会），升级要重新验收 A31/V27
+  SherpaOnnx:
+    url: https://github.com/k2-fsa/sherpa-onnx
+    revision: 38016c6e0622e90bf417c35e8b47e0eb805af417   # tag v2.0.3
+targets:
+  AguClock:
+    type: application
+    platform: iOS
+    configFiles:
+      Debug: ../Config/Base.xcconfig
+      Release: ../Config/Base.xcconfig
+    sources:
+      - AguClock
+      # 端侧模型文件夹（7.6）。内容被 git 忽略、由 scripts/fetch-models.sh 下载；
+      # 目录靠提交的 .gitkeep 保证永远存在。不用 optional（和 type: folder 一起不起作用）
+      - path: ModelAssets
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: AguCore
+      - package: SherpaOnnx
+        product: sherpa-onnx
+    scheme:
+      testTargets:
+        - AguClockTests
+    settings:
+      base:
+        # 个人包名在 Config/Local.xcconfig 里设置（见 Local.xcconfig.example）
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    info:
+      path: AguClock/Info.plist
+      properties:
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        CFBundleDevelopmentRegion: zh-Hans
+        NSAlarmKitUsageDescription: 到点用你选的声音把要做的事说出来
+        NSMicrophoneUsageDescription: 录下你的声音让闹钟用它说话、录一句话当铃声，或按住说一句话设闹钟
+        NSSpeechRecognitionUsageDescription: 把你说的话转成文字来设闹钟，只在手机本地识别
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+  AguClockTests:
+    type: bundle.unit-test
+    platform: iOS
+    configFiles:
+      Debug: ../Config/Base.xcconfig
+      Release: ../Config/Base.xcconfig
+    sources:
+      - AguClockTests
+    dependencies:
+      - target: AguClock
+    settings:
+      base:
+        # 测试包名由 App 包名派生，不新增标识符
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).tests
+        GENERATE_INFOPLIST_FILE: YES
